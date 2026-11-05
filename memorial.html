@@ -24,7 +24,7 @@
   /* ---------- 기념비 사진 / 3D 뷰어 ---------- */
   .memorial-visual{
     position:relative;
-    margin: 20px 24px 0;
+    margin: 0 24px;
     height: 250px;
     border-radius: 14px;
     overflow:hidden;
@@ -54,9 +54,9 @@
   .memorial-visual canvas.ready{ opacity:1; }
   .memorial-visual canvas:active{ cursor:grabbing; }
   .visual-caption{
-    margin: 12px 24px 0;
+    margin: 10px 24px 0;
     text-align:center;
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--ink-soft);
     white-space:nowrap;
     overflow:hidden;
@@ -66,65 +66,45 @@
   /* ---------- 비문 인용구 ---------- */
   .quote-block{
     margin: 22px 24px 0;
-    padding-left: 14px;
+    padding-left: 15px;
     border-left: 2px solid var(--maroon);
   }
   .quote-text{
-    font-size: 16px;
+    font-size: 15.5px;
     font-weight:700;
-    line-height:1.5;
+    line-height:1.62;
     color: var(--ink);
-    min-height: 90px;
   }
+  .quote-text p{ margin:0; }
+  .quote-text p + p{ margin-top:12px; }
   .quote-attr{
     margin-top: 10px;
     font-size: 11.5px;
     color: var(--ink-soft);
   }
 
-  /* ---------- 기념비 설명 ---------- */
-  .memorial-desc{
-    margin: 26px 24px 0;
-    text-align:center;
-    font-size: 15px;
-    font-weight:700;
-    line-height:1.7;
-    color: var(--ink);
-    min-height: 66px;
-  }
-
-  /* ---------- 건립 정보 ---------- */
-  .stat-row{
+  /* ---------- 가운데 블록: 타이틀과 푸터 사이 남는 공간에서 수직 중앙에 온다 ---------- */
+  .mid-wrap{
+    flex: 1 1 auto;
+    min-height: 0;
     display:flex;
-    justify-content:space-between;
-    margin: 24px 24px 0;
-    gap: 10px;
+    flex-direction:column;
+    justify-content:center;
   }
-  .stat{
-    flex: 1 1 0;
-    min-width: 0;
-    text-align:left;
-  }
-  .stat .label{
-    font-size: 11px;
-    line-height:1.45;
-    color: var(--ink-soft);
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-  }
-  .stat .value{
-    margin-top:4px;
-    font-size: 15px;
-    line-height:1.4;
+  .quote-block{ margin-bottom: 8px; }
+  .meaning-link{
+    display:block;
+    margin: 12px auto 0;
+    width:max-content;
+    font-family: inherit;
+    font-size: 12.5px;
     font-weight:700;
-    letter-spacing:-0.2px;
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
+    letter-spacing:0.1px;
+    color: var(--maroon);
+    text-decoration:none;
+    border-bottom: 1px solid rgba(138,63,54,0.35);
+    padding-bottom: 3px;
   }
-  /* 언어별로 글자 길이가 달라도 한글 버전과 같은 화면 크기를 유지하기 위한 보정 */
-  body.lang-en .stat .value{ font-size: 12px; }
 
 </style>
 </head>
@@ -149,6 +129,7 @@
 
   <h1 class="page-title" id="pageTitle">기억을 세우다</h1>
 
+  <div class="mid-wrap">
   <!-- 기념비: 실제 3D 모델(assets/memorial.glb)이 생기면 자동으로 그걸 불러와 보여주고,
        아직은 없으니 대신 예시 기념비 모양(직접 그린 3D 도형)을 돌려볼 수 있게 보여준다. -->
   <div class="memorial-visual" id="memorialVisual">
@@ -170,27 +151,10 @@
 
   <!-- 비문 -->
   <div class="quote-block">
-    <div class="quote-text" id="quoteText">"비문 내용"</div>
-    <div class="quote-attr" id="quoteAttr">비문 중에서 - 2026년</div>
+    <div class="quote-text" id="quoteText"><p>제주 4·3 정신은 부당한 현실 속에서 희생된 이들을 깊이 애도하고, 불의에 굴하지 않은 채 오랜 침묵을 깨뜨려 진실을 밝혀낸 용기입니다.</p><p>이곳 제주대학교는 그 용기로 시작된 4·3 진상규명의 발원지입니다. 선배들이 외쳤던 진실과 정의의 목소리를 기억하며, 우리는 화해와 포용, 평화와 인권의 가치를 멈추지 않고 미래세대에 이어가겠습니다.</p></div>
+    <div class="quote-attr" id="quoteAttr">비문</div>
   </div>
-
-  <!-- 기념비 설명 -->
-  <p class="memorial-desc" id="memorialDesc">기념비 설명</p>
-
-  <!-- 건립 정보 -->
-  <div class="stat-row">
-    <div class="stat">
-      <div class="label" id="statLabel1">[건립 연도]</div>
-      <div class="value" id="statValue1">2026년</div>
-    </div>
-    <div class="stat">
-      <div class="label" id="statLabel2">[건립 주체]</div>
-      <div class="value" id="statValue2">제주대학교</div>
-    </div>
-    <div class="stat">
-      <div class="label" id="statLabel3">[건립 위치]</div>
-      <div class="value" id="statValue3">동백 정원</div>
-    </div>
+  <a class="meaning-link" id="meaningLink" href="memorial-meaning.html">비석에 새긴 이야기 더 보기 →</a>
   </div>
 
   <!-- Footer -->
@@ -320,9 +284,14 @@
       pageTitle: "기억을 세우다",
       captionPlaceholder: "예시 기념비 3D예요 — 손가락으로 밀어 돌려보세요",
       captionReady: "손가락으로 밀어 기념비를 돌려보세요",
-      quoteText: "\"비문 내용\"",
-      quoteAttr: "비문 중에서 - 2026년",
-      memorialDesc: "기념비 설명",
+      quoteText: "제주 4·3 정신은 부당한 현실 속에서 희생된 이들을 깊이 애도하고, 불의에 굴하지 않은 채 오랜 침묵을 깨뜨려 진실을 밝혀낸 용기입니다.\n\n이곳 제주대학교는 그 용기로 시작된 4·3 진상규명의 발원지입니다. 선배들이 외쳤던 진실과 정의의 목소리를 기억하며, 우리는 화해와 포용, 평화와 인권의 가치를 멈추지 않고 미래세대에 이어가겠습니다.",
+      quoteAttr: "비문",
+      meaningLink: "비석에 새긴 이야기 더 보기 →",
+      // ↓ 아래 항목들은 화면에서는 뺐지만, "기념비에 담긴 의미"를 담을 다음 페이지에서 그대로 쓸 수 있도록 남겨둔다
+      memorialDesc: "바람에 흩날리는 대자보 모양을 본뜬 높이 2m의 석재 기념비입니다. 솟아오른 비석은 억압을 뚫고 터져 나온 학생들의 목소리를, 제주 현무암 2단 기단은 수많은 시련 속에서도 역사를 지켜온 제주의 땅과 공동체를 상징합니다.",
+      memorialSlogan: "「기억에서 진실로, 진실에서 평화로」\n그 뜻을 이 기념비에 새겼습니다.",
+      meaningMore: "기념비에 담긴 의미 보기",
+      modalLabel: "기념비에 담긴 의미",
       statLabel1: "[건립 연도]", statValue1: "2026년",
       statLabel2: "[건립 주체]", statValue2: "제주대학교",
       statLabel3: "[건립 위치]", statValue3: "동백 정원"
@@ -331,9 +300,13 @@
       pageTitle: "Raising a Memorial",
       captionPlaceholder: "This is a sample 3D memorial — drag to rotate",
       captionReady: "Drag to rotate the memorial",
-      quoteText: "\"Inscription text\"",
-      quoteAttr: "From the inscription - 2026",
+      quoteText: "Inscription text",
+      quoteAttr: "Inscription",
+      meaningLink: "More on what it means →",
       memorialDesc: "Memorial description",
+      memorialSlogan: "Memorial slogan",
+      meaningMore: "What the memorial means",
+      modalLabel: "What the Memorial Means",
       statLabel1: "[Year Built]", statValue1: "2026",
       statLabel2: "[Built By]", statValue2: "Jeju Univ.",
       statLabel3: "[Location]", statValue3: "Camellia Garden"
@@ -342,9 +315,13 @@
       pageTitle: "树立记忆",
       captionPlaceholder: "这是示例纪念碑3D模型 — 用手指滑动即可旋转",
       captionReady: "用手指滑动旋转纪念碑",
-      quoteText: "\"碑文内容\"",
-      quoteAttr: "摘自碑文 - 2026年",
+      quoteText: "碑文内容",
+      quoteAttr: "碑文",
+      meaningLink: "查看碑石的故事 →",
       memorialDesc: "纪念碑说明",
+      memorialSlogan: "纪念碑标语",
+      meaningMore: "查看纪念碑的含义",
+      modalLabel: "纪念碑的含义",
       statLabel1: "[建立年度]", statValue1: "2026年",
       statLabel2: "[建立主体]", statValue2: "济州大学校",
       statLabel3: "[建立位置]", statValue3: "山茶花庭院"
@@ -353,9 +330,13 @@
       pageTitle: "記憶を刻む",
       captionPlaceholder: "記念碑の3D例です — 指で回してみてください",
       captionReady: "指で押して記念碑を回してみてください",
-      quoteText: "「碑文の内容」",
-      quoteAttr: "碑文より - 2026年",
+      quoteText: "碑文の内容",
+      quoteAttr: "碑文",
+      meaningLink: "碑石に込めた物語を見る →",
       memorialDesc: "記念碑の説明",
+      memorialSlogan: "記念碑のスローガン",
+      meaningMore: "記念碑に込めた意味を見る",
+      modalLabel: "記念碑に込めた意味",
       statLabel1: "[建立年度]", statValue1: "2026年",
       statLabel2: "[建立主体]", statValue2: "済州大学校",
       statLabel3: "[建立場所]", statValue3: "椿庭園"
@@ -364,20 +345,22 @@
 
   let currentLang = "ko";
 
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  // 문단 구분(빈 줄)마다 <p>로 감싼다
+  function formatParagraphs(text) {
+    return text.split("\n\n").map(function (p) { return "<p>" + escapeHtml(p) + "</p>"; }).join("");
+  }
+
   window.__applyLanguage = function (lang) {
     currentLang = lang;
     const t = I18N[lang] || I18N.ko;
     document.getElementById("pageTitle").textContent = t.pageTitle;
     caption.textContent = modelReady ? t.captionReady : t.captionPlaceholder;
-    document.getElementById("quoteText").textContent = t.quoteText;
+    document.getElementById("quoteText").innerHTML = formatParagraphs(t.quoteText);
     document.getElementById("quoteAttr").textContent = t.quoteAttr;
-    document.getElementById("memorialDesc").textContent = t.memorialDesc;
-    document.getElementById("statLabel1").textContent = t.statLabel1;
-    document.getElementById("statValue1").textContent = t.statValue1;
-    document.getElementById("statLabel2").textContent = t.statLabel2;
-    document.getElementById("statValue2").textContent = t.statValue2;
-    document.getElementById("statLabel3").textContent = t.statLabel3;
-    document.getElementById("statValue3").textContent = t.statValue3;
+    document.getElementById("meaningLink").textContent = t.meaningLink;
     if (window.__fitScreen) window.__fitScreen();
   };
 </script>
