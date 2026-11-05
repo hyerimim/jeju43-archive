@@ -82,6 +82,8 @@
     font-size: 11.5px;
     color: var(--ink-soft);
   }
+  /* 영어는 같은 내용이라도 줄 수가 훨씬 많아져 카드 높이가 달라지므로, 글자 크기를 살짝 줄여 맞춘다 */
+  body.lang-en .quote-text{ font-size: 13px; line-height:1.5; }
 
   /* ---------- 가운데 블록: 타이틀과 푸터 사이 남는 공간에서 수직 중앙에 온다 ---------- */
   .mid-wrap{
@@ -286,60 +288,31 @@
       captionReady: "손가락으로 밀어 기념비를 돌려보세요",
       quoteText: "제주 4·3 정신은 부당한 현실 속에서 희생된 이들을 깊이 애도하고, 불의에 굴하지 않은 채 오랜 침묵을 깨뜨려 진실을 밝혀낸 용기입니다.\n\n이곳 제주대학교는 그 용기로 시작된 4·3 진상규명의 발원지입니다. 선배들이 외쳤던 진실과 정의의 목소리를 기억하며, 우리는 화해와 포용, 평화와 인권의 가치를 멈추지 않고 미래세대에 이어가겠습니다.",
       quoteAttr: "비문",
-      meaningLink: "비석에 새긴 이야기 더 보기 →",
-      // ↓ 아래 항목들은 화면에서는 뺐지만, "기념비에 담긴 의미"를 담을 다음 페이지에서 그대로 쓸 수 있도록 남겨둔다
-      memorialDesc: "바람에 흩날리는 대자보 모양을 본뜬 높이 2m의 석재 기념비입니다. 솟아오른 비석은 억압을 뚫고 터져 나온 학생들의 목소리를, 제주 현무암 2단 기단은 수많은 시련 속에서도 역사를 지켜온 제주의 땅과 공동체를 상징합니다.",
-      memorialSlogan: "「기억에서 진실로, 진실에서 평화로」\n그 뜻을 이 기념비에 새겼습니다.",
-      meaningMore: "기념비에 담긴 의미 보기",
-      modalLabel: "기념비에 담긴 의미",
-      statLabel1: "[건립 연도]", statValue1: "2026년",
-      statLabel2: "[건립 주체]", statValue2: "제주대학교",
-      statLabel3: "[건립 위치]", statValue3: "동백 정원"
+      meaningLink: "비석에 새긴 이야기 더 보기 →"
     },
     en: {
       pageTitle: "Raising a Memorial",
       captionPlaceholder: "This is a sample 3D memorial — drag to rotate",
       captionReady: "Drag to rotate the memorial",
-      quoteText: "Inscription text",
+      quoteText: "The spirit of Jeju April 3rd is the courage to deeply mourn those sacrificed under an unjust reality, and to break a long silence — without yielding to injustice — to bring the truth to light.\n\nThis place, Jeju National University, is the wellspring from which the truth-finding movement for April 3rd began, born of that courage. Remembering the voices of truth and justice raised by those who came before us, we will carry forward, without pause, the values of reconciliation, inclusion, peace, and human rights to future generations.",
       quoteAttr: "Inscription",
-      meaningLink: "More on what it means →",
-      memorialDesc: "Memorial description",
-      memorialSlogan: "Memorial slogan",
-      meaningMore: "What the memorial means",
-      modalLabel: "What the Memorial Means",
-      statLabel1: "[Year Built]", statValue1: "2026",
-      statLabel2: "[Built By]", statValue2: "Jeju Univ.",
-      statLabel3: "[Location]", statValue3: "Camellia Garden"
+      meaningLink: "More on what it means →"
     },
     zh: {
       pageTitle: "树立记忆",
       captionPlaceholder: "这是示例纪念碑3D模型 — 用手指滑动即可旋转",
       captionReady: "用手指滑动旋转纪念碑",
-      quoteText: "碑文内容",
+      quoteText: "济州4·3精神，是深切哀悼在不公现实中牺牲的人们，不向不义屈服、打破长久沉默、揭示真相的勇气。\n\n这里，济州大学校，正是由那份勇气开启的4·3真相调查运动的发源地。铭记前辈们曾喊出的真相与正义之声，我们将不懈地把和解与包容、和平与人权的价值传递给未来的世代。",
       quoteAttr: "碑文",
-      meaningLink: "查看碑石的故事 →",
-      memorialDesc: "纪念碑说明",
-      memorialSlogan: "纪念碑标语",
-      meaningMore: "查看纪念碑的含义",
-      modalLabel: "纪念碑的含义",
-      statLabel1: "[建立年度]", statValue1: "2026年",
-      statLabel2: "[建立主体]", statValue2: "济州大学校",
-      statLabel3: "[建立位置]", statValue3: "山茶花庭院"
+      meaningLink: "查看碑石的故事 →"
     },
     ja: {
       pageTitle: "記憶を刻む",
       captionPlaceholder: "記念碑の3D例です — 指で回してみてください",
       captionReady: "指で押して記念碑を回してみてください",
-      quoteText: "碑文の内容",
+      quoteText: "済州4·3の精神とは、不当な現実の中で犠牲になった人々を深く哀悼し、不義に屈することなく長い沈黙を破って真実を明らかにした勇気です。\n\nこの済州大学校は、その勇気から始まった4·3真相究明の発源地です。先輩たちが叫んだ真実と正義の声を記憶しながら、私たちは和解と包容、平和と人権の価値を止めることなく未来世代へと受け継いでいきます。",
       quoteAttr: "碑文",
-      meaningLink: "碑石に込めた物語を見る →",
-      memorialDesc: "記念碑の説明",
-      memorialSlogan: "記念碑のスローガン",
-      meaningMore: "記念碑に込めた意味を見る",
-      modalLabel: "記念碑に込めた意味",
-      statLabel1: "[建立年度]", statValue1: "2026年",
-      statLabel2: "[建立主体]", statValue2: "済州大学校",
-      statLabel3: "[建立場所]", statValue3: "椿庭園"
+      meaningLink: "碑石に込めた物語を見る →"
     }
   };
 
