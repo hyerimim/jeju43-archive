@@ -45,20 +45,20 @@
     white-space:nowrap;
   }
 
-  /* ---------- 후원자 명단: 이 영역만 내부 스크롤 (테두리 없이, 다른 텍스트와 같은 여백으로 정렬) ---------- */
+  /* ---------- 후원자 명단: 이 영역만 내부 스크롤 (스크롤바는 카드 오른쪽 끝 가까이, 글자는 다른 텍스트와 같은 여백으로 정렬) ---------- */
   .donor-panel{
-    margin: 18px 24px 0;
-    padding-right: 10px;
+    margin: 18px 8px 0 24px;
+    padding-right: 16px;
     padding-bottom: 10px;
-    height: 500px;
-    overflow-y: auto;
+    height: 466px;
+    overflow-y: scroll;
     scrollbar-width: thin;
     scrollbar-color: #c9a49c rgba(138,63,54,0.07);
   }
-  .donor-panel::-webkit-scrollbar{ width:6px; }
-  .donor-panel::-webkit-scrollbar-track{ background: rgba(138,63,54,0.07); border-radius: 999px; }
-  .donor-panel::-webkit-scrollbar-thumb{ background: rgba(138,63,54,0.45); border-radius: 999px; }
-  .donor-panel::-webkit-scrollbar-thumb:hover{ background: rgba(138,63,54,0.65); }
+  .donor-panel::-webkit-scrollbar{ width:7px; }
+  .donor-panel::-webkit-scrollbar-track{ background: rgba(138,63,54,0.1); border-radius: 999px; }
+  .donor-panel::-webkit-scrollbar-thumb{ background: rgba(138,63,54,0.5); border-radius: 999px; }
+  .donor-panel::-webkit-scrollbar-thumb:hover{ background: rgba(138,63,54,0.7); }
 
   /* ---------- 구간 제목: 양옆에 선이 들어간 소제목 ---------- */
   .tier-section{ margin-top: 26px; }
