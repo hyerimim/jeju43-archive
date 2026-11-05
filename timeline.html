@@ -346,6 +346,18 @@
   ];
 
   const PAGE_TITLE = { ko: "4·3의 시간", en: "The Time of 4·3", zh: "4·3的时间", ja: "4·3の時間" };
+  const SUBTITLE = {
+    ko: "사진을 넘겨 연도를 고르고, 그 해의 기록을 확인하세요.",
+    en: "Swipe through the photos to pick a year and view that year's records.",
+    zh: "滑动照片选择年份，查看该年的记录。",
+    ja: "写真をスワイプして年を選び、その年の記録を確認してください。"
+  };
+  const MORE_LINK = {
+    ko: function (y, count) { return y + "년 전체 기록 보기" + (count ? " (" + count + "건)" : "") + " →"; },
+    en: function (y, count) { return "View all records for " + y + (count ? " (" + count + ")" : "") + " →"; },
+    zh: function (y, count) { return "查看" + y + "年全部记录" + (count ? "（" + count + "条）" : "") + " →"; },
+    ja: function (y, count) { return y + "年の全記録を見る" + (count ? "（" + count + "件）" : "") + " →"; }
+  };
   let currentLang = "ko";
 
   const carouselEl = document.getElementById("carousel");
@@ -452,7 +464,7 @@
     loadYearPhoto(carNextImg, YEARS[nextIdx].y);
 
     const count = (window.TIMELINE_FULL && window.TIMELINE_FULL[d.y] || []).length;
-    moreLink.textContent = d.y + "년 전체 기록 보기" + (count ? " (" + count + "건)" : "") + " →";
+    moreLink.textContent = (MORE_LINK[currentLang] || MORE_LINK.ko)(d.y, count);
 
     if (modalBackdrop.classList.contains("open")) renderModal();
 
@@ -462,6 +474,7 @@
   window.__applyLanguage = function (lang) {
     currentLang = lang;
     document.getElementById("pageTitle").textContent = PAGE_TITLE[lang] || PAGE_TITLE.ko;
+    document.getElementById("subtitle").textContent = SUBTITLE[lang] || SUBTITLE.ko;
     applyYear(current);
   };
 
