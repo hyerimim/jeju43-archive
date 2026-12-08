@@ -17,34 +17,34 @@
   // 모든 페이지에 공통인 텍스트(헤더 제목, 버튼 설명, 푸터)
   const COMMON = {
     ko: {
-      headerTitle: "제주 4·3 디지털 아카이브",
+      headerTitle: "제주대학교 4·3 디지털 아카이브",
       langLabel: "언어 선택",
       homeLabel: "홈으로",
-      footerKr: "제주 4·3 디지털 아카이브",
+      footerKr: "제주대학교 4·3 디지털 아카이브",
       footerUniv: "제주대학교",
       footerMsgLines: ["4·3의 기록과 기억을 보존하고", "다음 세대에 전합니다."]
     },
     en: {
-      headerTitle: "Jeju 4·3 Digital Archive",
+      headerTitle: "Jeju National University 4·3 Digital Archive",
       langLabel: "Language",
       homeLabel: "Home",
-      footerKr: "Jeju 4·3 Digital Archive",
+      footerKr: "Jeju National University 4·3 Digital Archive",
       footerUniv: "Jeju National University",
       footerMsgLines: ["Preserving the memory of 4·3", "for the next generation."]
     },
     zh: {
-      headerTitle: "济州4·3数字档案馆",
+      headerTitle: "济州大学校4·3数字档案馆",
       langLabel: "选择语言",
       homeLabel: "返回首页",
-      footerKr: "济州4·3数字档案馆",
+      footerKr: "济州大学校4·3数字档案馆",
       footerUniv: "济州大学校",
       footerMsgLines: ["保存4·3的记录与记忆，", "传递给下一代。"]
     },
     ja: {
-      headerTitle: "済州4·3デジタルアーカイブ",
+      headerTitle: "済州大学校4·3デジタルアーカイブ",
       langLabel: "言語選択",
       homeLabel: "ホームへ",
-      footerKr: "済州4·3デジタルアーカイブ",
+      footerKr: "済州大学校4·3デジタルアーカイブ",
       footerUniv: "済州大学校",
       footerMsgLines: ["4·3の記録と記憶を保存し、", "次の世代に伝えます。"]
     }
