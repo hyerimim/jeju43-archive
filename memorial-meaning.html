@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <style>
   .title-row{
     display:flex;
@@ -21,9 +21,12 @@
     margin: 0;
     font-weight:800;
     font-size: 28px;
+    line-height: 1.2;
     letter-spacing:-0.5px;
     color: var(--ink);
   }
+  /* 언어별 번역 길이가 달라도 한글 버전과 같은 화면 크기를 유지하기 위한 보정 */
+  body.lang-en .page-title{ font-size: 21px; }
   .back-btn{
     display:flex;
     align-items:center;
