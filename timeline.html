@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=7">
 <style>
   /* 모달이 화면(.screen) 영역 안에서만 떠야 하므로 기준점을 만들어준다 */
   .screen{ position:relative; }
@@ -102,12 +102,16 @@
   .event-desc{
     margin: 14px 24px 0;
     height: 185px;
-    overflow:hidden;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
     font-size: 13px;
     line-height:1.65;
     color: var(--ink);
     text-align:left;
   }
+  .event-desc::-webkit-scrollbar{ width:5px; }
+  .event-desc::-webkit-scrollbar-track{ background: rgba(138,63,54,0.07); border-radius: 999px; }
+  .event-desc::-webkit-scrollbar-thumb{ background: rgba(138,63,54,0.45); border-radius: 999px; }
 
   /* ---------- 점 표시: 몇 번째 연도인지 ---------- */
   .dots{
@@ -418,15 +422,9 @@
     tryNext();
   }
 
-  // 글이 길어도 스크롤 없이 상자 안에 다 들어오도록, 넘치면 글자 크기를 한 단계씩 줄여본다
-  const EVENT_DESC_SIZES = [13, 12.5, 12, 11.5, 11, 10.5, 10, 9.5, 9, 8.5, 8, 7.5, 7];
+  // 글자 크기는 항상 고정(13px)하고, 상자에 다 들어오지 않으면 상자 안에서 스크롤한다
   function fitEventDesc() {
-    let i = 0;
-    eventDesc.style.fontSize = EVENT_DESC_SIZES[0] + "px";
-    while (eventDesc.scrollHeight > eventDesc.clientHeight && i < EVENT_DESC_SIZES.length - 1) {
-      i += 1;
-      eventDesc.style.fontSize = EVENT_DESC_SIZES[i] + "px";
-    }
+    eventDesc.scrollTop = 0;
   }
 
   function escapeHtml(s) {
