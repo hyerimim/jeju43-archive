@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=7">
+<link rel="stylesheet" href="assets/site.css?v=8">
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -68,6 +68,13 @@
     margin: 22px 24px 0;
     padding-left: 15px;
     border-left: 2px solid var(--maroon);
+  }
+  .quote-motto{
+    font-size: 12.5px;
+    font-weight:800;
+    letter-spacing:0.1px;
+    color: var(--maroon);
+    margin-bottom: 8px;
   }
   .quote-text{
     font-size: 14px;
@@ -153,7 +160,8 @@
 
   <!-- 비문 -->
   <div class="quote-block">
-    <div class="quote-text" id="quoteText"><p>제주대학교 4·3 정신은 희생된 이들을 깊이 애도하고, 진상규명에 앞장섰던 선배 세대의 숭고한 용기에 뿌리를 두고 있습니다.</p><p>1960년 시작된 진상규명의 외침을 이어받아, 제주대학교 선배들은 엄혹한 시대에 맞서 대자보와 위령제로 진실의 불씨를 지켜냈고, 마침내 침묵을 깨뜨렸습니다.</p><p>우리는 불의에 맞섰던 선배들의 뜻을 계승하여 진실·정의·평화·인권의 가치를 미래세대에 전하고, 무고한 희생자들을 영원히 기억하며 추모하겠습니다.</p></div>
+    <div class="quote-motto" id="quoteMotto">기억에서 진실로, 진실에서 평화로</div>
+    <div class="quote-text" id="quoteText"><p>제주대학교 4·3 정신은 희생된 이들을 깊이 애도하고, 진상규명에 앞장섰던 선배 세대의 숭고한 용기에 뿌리를 두고 있습니다.</p><p>1960년 시작된 진상규명의 외침을 이어받아, 제주대학교 선배들은 엄혹한 시대에 맞서 대자보와 위령제로, 도민들과 함께 거리에서 진실의 불꽃을 지켜냈고 마침내 침묵을 깨뜨렸습니다.</p><p>우리는 불의에 맞섰던 선배들의 뜻을 계승하여 진실·정의·평화·인권의 가치를 미래세대에 전하고, 희생자들을 영원히 기억하며 추모하겠습니다.</p></div>
     <div class="quote-attr" id="quoteAttr">비문</div>
   </div>
   <a class="meaning-link" id="meaningLink" href="memorial-meaning.html">비석에 새긴 이야기 더 보기 →</a>
@@ -286,7 +294,8 @@
       pageTitle: "기억을 세우다",
       captionPlaceholder: "예시 기념비 3D예요 — 손가락으로 밀어 돌려보세요",
       captionReady: "손가락으로 밀어 기념비를 돌려보세요",
-      quoteText: "제주대학교 4·3 정신은 희생된 이들을 깊이 애도하고, 진상규명에 앞장섰던 선배 세대의 숭고한 용기에 뿌리를 두고 있습니다.\n\n1960년 시작된 진상규명의 외침을 이어받아, 제주대학교 선배들은 엄혹한 시대에 맞서 대자보와 위령제로 진실의 불씨를 지켜냈고, 마침내 침묵을 깨뜨렸습니다.\n\n우리는 불의에 맞섰던 선배들의 뜻을 계승하여 진실·정의·평화·인권의 가치를 미래세대에 전하고, 무고한 희생자들을 영원히 기억하며 추모하겠습니다.",
+      quoteMotto: "기억에서 진실로, 진실에서 평화로",
+      quoteText: "제주대학교 4·3 정신은 희생된 이들을 깊이 애도하고, 진상규명에 앞장섰던 선배 세대의 숭고한 용기에 뿌리를 두고 있습니다.\n\n1960년 시작된 진상규명의 외침을 이어받아, 제주대학교 선배들은 엄혹한 시대에 맞서 대자보와 위령제로, 도민들과 함께 거리에서 진실의 불꽃을 지켜냈고 마침내 침묵을 깨뜨렸습니다.\n\n우리는 불의에 맞섰던 선배들의 뜻을 계승하여 진실·정의·평화·인권의 가치를 미래세대에 전하고, 희생자들을 영원히 기억하며 추모하겠습니다.",
       quoteAttr: "비문",
       meaningLink: "비석에 새긴 이야기 더 보기 →"
     },
@@ -294,7 +303,8 @@
       pageTitle: "Raising a Memorial",
       captionPlaceholder: "This is a sample 3D memorial — drag to rotate",
       captionReady: "Drag to rotate the memorial",
-      quoteText: "The spirit of Jeju National University's April 3rd is rooted in deep mourning for those who were sacrificed, and in the noble courage of the generation of students who led the call for truth.\n\nCarrying forward the cry for truth that began in 1960, our predecessors at Jeju National University stood against a harsh era, kept alive the flame of truth through posters and memorial services, and at last broke the silence.\n\nWe carry on the will of those who stood against injustice, passing the values of truth, justice, peace, and human rights to future generations, and forever remembering and honoring the innocent victims.",
+      quoteMotto: "From Memory to Truth, From Truth to Peace",
+      quoteText: "The spirit of Jeju National University's April 3rd is rooted in deep mourning for those who were sacrificed, and in the noble courage of the generation of students who led the call for truth.\n\nCarrying forward the cry for truth that began in 1960, our predecessors at Jeju National University stood against a harsh era, protecting the flame of truth together with the island's residents in the streets through posters and memorial services, and at last broke the silence.\n\nWe carry on the will of those who stood against injustice, passing the values of truth, justice, peace, and human rights to future generations, and forever remembering and honoring the victims.",
       quoteAttr: "Inscription",
       meaningLink: "More on what it means →"
     },
@@ -302,7 +312,8 @@
       pageTitle: "树立记忆",
       captionPlaceholder: "这是示例纪念碑3D模型 — 用手指滑动即可旋转",
       captionReady: "用手指滑动旋转纪念碑",
-      quoteText: "济州大学校的4·3精神，根植于对牺牲者的深切哀悼，以及率先投身真相调查的前辈一代的崇高勇气。\n\n承接1960年开启的真相调查呼声，济州大学校的前辈们在严酷的年代里，以大字报与追悼会守护真相的火种，终于打破了沉默。\n\n我们将继承前辈们抗击不义的遗志，把真实、正义、和平与人权的价值传递给未来世代，并将永远铭记与悼念无辜的牺牲者。",
+      quoteMotto: "从记忆到真相，从真相到和平",
+      quoteText: "济州大学校的4·3精神，根植于对牺牲者的深切哀悼，以及率先投身真相调查的前辈一代的崇高勇气。\n\n承接1960年开启的真相调查呼声，济州大学校的前辈们在严酷的年代里，以大字报与追悼会，与岛民们一同在街头守护真相的火焰，终于打破了沉默。\n\n我们将继承前辈们抗击不义的遗志，把真实、正义、和平与人权的价值传递给未来世代，并将永远铭记与悼念牺牲者。",
       quoteAttr: "碑文",
       meaningLink: "查看碑石的故事 →"
     },
@@ -310,7 +321,8 @@
       pageTitle: "記憶を刻む",
       captionPlaceholder: "記念碑の3D例です — 指で回してみてください",
       captionReady: "指で押して記念碑を回してみてください",
-      quoteText: "済州大学校の4·3精神は、犠牲になった人々を深く哀悼し、真相究明の先頭に立った先輩世代の崇高な勇気に根ざしています。\n\n1960年に始まった真相究明の叫びを受け継ぎ、済州大学校の先輩たちは厳しい時代に立ち向かい、ビラと慰霊祭で真実の灯火を守り抜き、ついに沈黙を破りました。\n\n私たちは不義に立ち向かった先輩たちの志を受け継ぎ、真実・正義・平和・人権の価値を未来世代へ伝え、罪なき犠牲者たちを永遠に記憶し、追悼していきます。",
+      quoteMotto: "記憶から真実へ、真実から平和へ",
+      quoteText: "済州大学校の4·3精神は、犠牲になった人々を深く哀悼し、真相究明の先頭に立った先輩世代の崇高な勇気に根ざしています。\n\n1960年に始まった真相究明の叫びを受け継ぎ、済州大学校の先輩たちは厳しい時代に立ち向かい、ビラと慰霊祭で、島民たちとともに街頭で真実の炎を守り抜き、ついに沈黙を破りました。\n\n私たちは不義に立ち向かった先輩たちの志を受け継ぎ、真実・正義・平和・人権の価値を未来世代へ伝え、犠牲者たちを永遠に記憶し、追悼していきます。",
       quoteAttr: "碑文",
       meaningLink: "碑石に込めた物語を見る →"
     }
@@ -331,6 +343,7 @@
     const t = I18N[lang] || I18N.ko;
     document.getElementById("pageTitle").textContent = t.pageTitle;
     caption.textContent = modelReady ? t.captionReady : t.captionPlaceholder;
+    document.getElementById("quoteMotto").textContent = t.quoteMotto;
     document.getElementById("quoteText").innerHTML = formatParagraphs(t.quoteText);
     document.getElementById("quoteAttr").textContent = t.quoteAttr;
     document.getElementById("meaningLink").textContent = t.meaningLink;
