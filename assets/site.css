@@ -37,8 +37,8 @@ body{
   overflow:hidden;
 }
 .screen{
-  width:390px;
-  min-height: 900px; /* 모든 페이지가 같은 크기의 카드로 보이도록 고정 (fit-screen.js의 DESIGN_HEIGHT와 동일) */
+  width:396px;
+  min-height: 916px; /* 모든 페이지가 같은 크기의 카드(396×916)로 보이도록 고정 (fit-screen.js의 DESIGN_HEIGHT와 동일) */
   flex: 0 0 auto;
   background: var(--bg);
   display:flex;
