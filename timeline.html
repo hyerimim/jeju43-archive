@@ -304,7 +304,7 @@
 </div>
 </div>
 
-<script src="assets/timeline-data.js?v=1"></script>
+<script src="assets/timeline-data.js?v=3"></script>
 <script src="assets/fit-screen.js"></script>
 <script src="assets/lang-switch.js?v=3"></script>
 <script>
@@ -536,7 +536,8 @@
     const d = YEARS[current];
     const records = (window.TIMELINE_FULL && window.TIMELINE_FULL[d.y]) || [];
     const recordsHtml = records.map(function (r) {
-      return '<div class="rec"><div class="rec-date">' + escapeHtml(r[0]) + '</div><div class="rec-text">' + escapeHtml(r[1]) + '</div></div>';
+      const text = (r[1] && (r[1][currentLang] || r[1].ko)) || "";
+      return '<div class="rec"><div class="rec-date">' + escapeHtml(r[0]) + '</div><div class="rec-text">' + escapeHtml(text) + '</div></div>';
     }).join("");
     const sourceText = MODAL_SOURCE[currentLang] || MODAL_SOURCE.ko;
     modalBody.innerHTML = recordsHtml + '<div class="modal-source">' + escapeHtml(sourceText) + '</div>';
