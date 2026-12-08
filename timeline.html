@@ -229,6 +229,13 @@
     color: var(--ink);
     white-space:pre-line;
   }
+  .modal-source{
+    margin: 16px 0 2px 4px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 10.5px;
+    color: var(--ink-soft);
+  }
 
 </style>
 </head>
@@ -357,6 +364,12 @@
     en: function (y, count) { return "View all records for " + y + (count ? " (" + count + ")" : "") + " →"; },
     zh: function (y, count) { return "查看" + y + "年全部记录" + (count ? "（" + count + "条）" : "") + " →"; },
     ja: function (y, count) { return y + "年の全記録を見る" + (count ? "（" + count + "件）" : "") + " →"; }
+  };
+  const MODAL_SOURCE = {
+    ko: "자료 출처: 제주4·3평화재단",
+    en: "Source: Jeju 4·3 Peace Foundation",
+    zh: "资料来源：济州4·3和平财团",
+    ja: "資料出典：済州4·3平和財団"
   };
   let currentLang = "ko";
 
@@ -522,9 +535,11 @@
   function renderModal() {
     const d = YEARS[current];
     const records = (window.TIMELINE_FULL && window.TIMELINE_FULL[d.y]) || [];
-    modalBody.innerHTML = records.map(function (r) {
+    const recordsHtml = records.map(function (r) {
       return '<div class="rec"><div class="rec-date">' + escapeHtml(r[0]) + '</div><div class="rec-text">' + escapeHtml(r[1]) + '</div></div>';
     }).join("");
+    const sourceText = MODAL_SOURCE[currentLang] || MODAL_SOURCE.ko;
+    modalBody.innerHTML = recordsHtml + '<div class="modal-source">' + escapeHtml(sourceText) + '</div>';
   }
   function openModal() {
     renderModal();
