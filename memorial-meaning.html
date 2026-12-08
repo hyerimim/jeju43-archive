@@ -56,6 +56,7 @@
     border-radius: 14px;
     padding: 2px;
   }
+  .diagram-box--plaque{ margin-top: 10px; }
   .diagram-box svg{ display:block; width:100%; height:auto; }
   .photo-border{ fill:none; stroke: var(--line); stroke-width:1; }
   .callout{ cursor:pointer; }
@@ -222,7 +223,7 @@
 
   <div class="meaning-panel" id="meaningPanel">
 
-    <!-- 도면: 기념비 렌더링 사진 + 번호 인출선 -->
+    <!-- 도면: 기념비(앞면·뒷면) 렌더링 사진 + 번호 인출선 -->
     <div class="diagram-box">
       <svg viewBox="0 0 342 288" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -230,36 +231,50 @@
             <rect x="40" y="40" width="262" height="197" rx="10"/>
           </clipPath>
         </defs>
-        <image href="assets/memorial-render.png" x="40" y="40" width="262" height="197" clip-path="url(#photoClip)" preserveAspectRatio="xMidYMid slice"/>
+        <image href="assets/memorial-stele.jpg" x="40" y="40" width="262" height="197" clip-path="url(#photoClip)" preserveAspectRatio="xMidYMid slice"/>
         <rect class="photo-border" x="40.5" y="40.5" width="261" height="196" rx="9.5"/>
 
-        <!-- ① 비석 몸체 -->
+        <!-- ① 말려 올라간 종이 모양 -->
         <g class="callout active" data-idx="1">
-          <line class="leader" x1="212" y1="80" x2="212" y2="30"/>
-          <circle class="pt" cx="212" cy="80" r="3"/>
-          <circle class="badge-c" cx="212" cy="18" r="12"/>
-          <text class="badge-t" x="212" y="18" dy="0.35em">1</text>
+          <line class="leader" x1="170" y1="110" x2="170" y2="30"/>
+          <circle class="pt" cx="170" cy="110" r="3"/>
+          <circle class="badge-c" cx="170" cy="18" r="12"/>
+          <text class="badge-t" x="170" y="18" dy="0.35em">1</text>
         </g>
         <!-- ② 새겨진 문구 -->
         <g class="callout" data-idx="2">
-          <line class="leader" x1="212" y1="126" x2="310" y2="126"/>
-          <circle class="pt" cx="212" cy="126" r="3"/>
-          <circle class="badge-c" cx="322" cy="126" r="12"/>
-          <text class="badge-t" x="322" y="126" dy="0.35em">2</text>
+          <line class="leader" x1="127" y1="167" x2="30" y2="167"/>
+          <circle class="pt" cx="127" cy="167" r="3"/>
+          <circle class="badge-c" cx="18" cy="167" r="12"/>
+          <text class="badge-t" x="18" y="167" dy="0.35em">2</text>
         </g>
         <!-- ③ 2단 현무암 기단 -->
         <g class="callout" data-idx="3">
-          <line class="leader" x1="212" y1="201" x2="212" y2="254"/>
-          <circle class="pt" cx="212" cy="201" r="3"/>
-          <circle class="badge-c" cx="212" cy="266" r="12"/>
-          <text class="badge-t" x="212" y="266" dy="0.35em">3</text>
+          <line class="leader" x1="136" y1="228" x2="136" y2="254"/>
+          <circle class="pt" cx="136" cy="228" r="3"/>
+          <circle class="badge-c" cx="136" cy="266" r="12"/>
+          <text class="badge-t" x="136" y="266" dy="0.35em">3</text>
         </g>
+      </svg>
+    </div>
+
+    <!-- 도면: 안내판 사진 + 번호 인출선 (기념비와는 별도로 세워지는 돌) -->
+    <div class="diagram-box diagram-box--plaque">
+      <svg viewBox="0 0 342 226" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="photoClip2">
+            <rect x="40" y="42" width="262" height="175" rx="10"/>
+          </clipPath>
+        </defs>
+        <image href="assets/memorial-plaque.jpg" x="40" y="42" width="262" height="175" clip-path="url(#photoClip2)" preserveAspectRatio="xMidYMid slice"/>
+        <rect class="photo-border" x="40.5" y="42.5" width="261" height="174" rx="9.5"/>
+
         <!-- ④ 안내판과 QR -->
         <g class="callout" data-idx="4">
-          <line class="leader" x1="96" y1="148" x2="30" y2="148"/>
-          <circle class="pt" cx="96" cy="148" r="3"/>
-          <circle class="badge-c" cx="18" cy="148" r="12"/>
-          <text class="badge-t" x="18" y="148" dy="0.35em">4</text>
+          <line class="leader" x1="140" y1="134" x2="140" y2="30"/>
+          <circle class="pt" cx="140" cy="134" r="3"/>
+          <circle class="badge-c" cx="140" cy="18" r="12"/>
+          <text class="badge-t" x="140" y="18" dy="0.35em">4</text>
         </g>
       </svg>
     </div>
@@ -269,8 +284,8 @@
       <div class="legend-item active" data-idx="1">
         <div class="legend-num">1</div>
         <div class="legend-text">
-          <div class="t" id="t1">솟아오른 비석</div>
-          <div class="d" id="d1">바람에 흩날리는 대자보 모양을 본떴습니다. 억압을 뚫고 터져 나온 학생들의 목소리를 상징합니다.</div>
+          <div class="t" id="t1">말려 올라간 비석 모양</div>
+          <div class="d" id="d1">말려 올라간 종이처럼 유려하게 휘어진 곡선은 캠퍼스를 채웠던 학생들의 대자보를 상징합니다. 찢어지기 쉬운 종이를 단단한 돌로 바꿔 그 외침을 영구히 새겼습니다.</div>
         </div>
       </div>
       <div class="legend-item" data-idx="2">
@@ -291,7 +306,7 @@
         <div class="legend-num">4</div>
         <div class="legend-text">
           <div class="t" id="t4">안내판과 QR</div>
-          <div class="d" id="d4">핵심 문구 "침묵을 깨뜨린 목소리, 이어지는 기억"을 새긴 안내판입니다. QR코드로 디지털 아카이브와 후원자 명단도 확인할 수 있어요.</div>
+          <div class="d" id="d4">기념비와는 별도로 세워지는 안내판입니다. 비문 전문과 QR코드를 새겨 디지털 아카이브와 후원자 명단을 확인할 수 있습니다.</div>
         </div>
       </div>
     </div>
@@ -336,10 +351,10 @@
     ko: {
       pageTitle: "기념비에 담긴 의미",
       items: [
-        { t: "솟아오른 비석", d: "바람에 흩날리는 대자보 모양을 본떴습니다. 억압을 뚫고 터져 나온 학생들의 목소리를 상징합니다." },
+        { t: "말려 올라간 비석 모양", d: "말려 올라간 종이처럼 유려하게 휘어진 곡선은 캠퍼스를 채웠던 학생들의 대자보를 상징합니다. 찢어지기 쉬운 종이를 단단한 돌로 바꿔 그 외침을 영구히 새겼습니다." },
         { t: "새겨진 문구", d: "「기억에서 진실로, 진실에서 평화로」 — 진상규명 활동과 기억·평화의 가치를 돌에 새겼습니다." },
         { t: "2단 현무암 기단", d: "구멍 뚫린 제주 현무암을 두 겹으로 쌓았습니다. 수많은 시련 속에서도 역사를 지켜온 제주의 땅과 공동체를 상징합니다." },
-        { t: "안내판과 QR", d: "핵심 문구 \"침묵을 깨뜨린 목소리, 이어지는 기억\"을 새긴 안내판입니다. QR코드로 디지털 아카이브와 후원자 명단도 확인할 수 있어요." }
+        { t: "안내판과 QR", d: "기념비와는 별도로 세워지는 안내판입니다. 비문 전문과 QR코드를 새겨 디지털 아카이브와 후원자 명단을 확인할 수 있습니다." }
       ],
       bgEyebrow: "건립 배경",
       bgText: "군사정권 시기, 제주대학교 학생들은 대자보와 위령제로 금기였던 4·3을 세상에 알렸습니다. 증언으로 이어 온 기억이 끊기기 전에 그 활동을 기록하고, 다음 세대가 그 뜻을 이어가도록 이 기념비를 세웁니다.",
@@ -355,10 +370,10 @@
     en: {
       pageTitle: "What the Memorial Means",
       items: [
-        { t: "The rising stele", d: "Shaped after a poster fluttering in the wind — the students' voices breaking through." },
+        { t: "A curling sheet of stone", d: "The graceful curve of a curling sheet of paper symbolizes the posters that once covered the campus walls. Fragile paper is remade in solid stone, carving that call for truth in for good." },
         { t: "The inscribed words", d: "“From memory to truth, from truth to peace.”" },
         { t: "The two-tier basalt base", d: "Jeju's own black basalt, stacked in two layers — the land and community that endured." },
-        { t: "The plaque and QR code", d: "Carries the line “A silence broken, a memory carried on,” plus a QR code to the digital archive and donor list." }
+        { t: "The plaque and QR code", d: "A separate marker standing apart from the memorial itself, carrying the full inscription and a QR code to the digital archive and donor list." }
       ],
       bgEyebrow: "Background",
       bgText: "Under military rule, Jeju National University students broke the taboo around April 3rd with posters and memorial services. This monument records that history before living testimony fades, so the next generation can carry it forward.",
@@ -374,10 +389,10 @@
     zh: {
       pageTitle: "纪念碑的含义",
       items: [
-        { t: "耸立的碑石", d: "形似风中飘扬的大字报，象征冲破压迫、喷薄而出的学生之声。" },
+        { t: "卷起的纸张造型", d: "如卷起的纸张般流畅弯曲的曲线，象征曾贴满校园墙面的大字报。将易撕的纸张化为坚硬的石材，把那份呐喊永久镌刻下来。" },
         { t: "刻下的文字", d: "「从记忆到真相，从真相到和平」。" },
         { t: "两层玄武岩基座", d: "济州黑色玄武岩两层叠砌，象征历经磨难仍守护历史的土地与共同体。" },
-        { t: "说明牌与二维码", d: "刻有“打破沉默的声音，延续的记忆”，并附二维码链接数字档案与捐助者名单。" }
+        { t: "说明牌与二维码", d: "与纪念碑分开独立竖立的说明牌，刻有碑文全文与二维码，可查看数字档案与捐助者名单。" }
       ],
       bgEyebrow: "建立背景",
       bgText: "在军事政权时期，济州大学的学生们通过大字报和追悼会打破了关于4·3的禁忌。在口述记忆消失之前，这座纪念碑记录下那段历史，让下一代得以传承其精神。",
@@ -393,10 +408,10 @@
     ja: {
       pageTitle: "記念碑に込めた意味",
       items: [
-        { t: "そびえ立つ碑石", d: "風にはためくビラの形を模しました。抑圧を突き破って出た学生たちの声を象徴します。" },
+        { t: "巻き上がった石碑の形", d: "巻き上がった紙のようにしなやかに曲がる曲線は、キャンパスを埋め尽くした学生たちのビラを象徴します。破れやすい紙を硬い石に置き換え、その叫びを永遠に刻みました。" },
         { t: "刻まれた言葉", d: "「記憶から真実へ、真実から平和へ」。" },
         { t: "二段の玄武岩の台座", d: "穴の開いた済州の玄武岩を二段に積みました。幾多の試練の中でも歴史を守ってきた済州の地と共同体を象徴します。" },
-        { t: "案内板とQRコード", d: "「沈黙を破った声、続く記憶」という言葉を刻んだ案内板です。QRコードでデジタルアーカイブと後援者名簿も確認できます。" }
+        { t: "案内板とQRコード", d: "記念碑とは別に建てられる案内板です。碑文全文とQRコードを刻み、デジタルアーカイブと後援者名簿を確認できます。" }
       ],
       bgEyebrow: "建立の背景",
       bgText: "軍事政権下、済州大学校の学生たちはビラと慰霊祭で、タブーとされた4・3を世に知らせました。証言による記憶が途絶える前にその活動を記録し、次の世代へと受け継ぐためにこの記念碑を建てます。",
