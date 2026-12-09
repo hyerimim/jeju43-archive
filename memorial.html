@@ -204,46 +204,106 @@
     fill.position.set(-4, 2, -3);
     scene.add(fill);
 
-    const stoneMat = new THREE.MeshStandardMaterial({ color: 0xd7cfb8, roughness: 0.88, metalness: 0.03 });
-    const baseMat = new THREE.MeshStandardMaterial({ color: 0x3a3936, roughness: 0.92, metalness: 0.06 });
-    const plaqueMat = new THREE.MeshStandardMaterial({ color: 0x242220, roughness: 0.5, metalness: 0.15 });
-    const plaqueBaseMat = new THREE.MeshStandardMaterial({ color: 0x8f8a78, roughness: 0.9, metalness: 0.05 });
+    const stoneMat = new THREE.MeshStandardMaterial({ color: 0xe4dcc5, roughness: 0.85, metalness: 0.02 });
+    const stoneMatBack = new THREE.MeshStandardMaterial({ color: 0xe4dcc5, roughness: 0.9, metalness: 0.02 });
+    const baseMat = new THREE.MeshStandardMaterial({ color: 0x2c2b29, roughness: 0.95, metalness: 0.04 });
+    const plaqueMat = new THREE.MeshStandardMaterial({ color: 0x1c1a18, roughness: 0.4, metalness: 0.2 });
+    const plaqueBaseMat = new THREE.MeshStandardMaterial({ color: 0xb9b0a0, roughness: 0.9, metalness: 0.03 });
 
     const group = new THREE.Group();
 
-    // 2단 현무암 기단(어두운 2단 받침대)
-    const base1 = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.42, 1.7), baseMat);
-    base1.position.set(0, 0.21, 0);
-    group.add(base1);
-    const base2 = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.36, 1.3), baseMat);
-    base2.position.set(0, 0.6, 0);
-    group.add(base2);
-
-    // 비석 몸체: 대자보처럼 위쪽이 말려 올라간 종이 모양의 실루엣을 직접 그려서 돌출시킨다
+    const STELE_W = 1.7, STELE_H = 2.65, STELE_D = 0.5;
+    const hw = STELE_W / 2;
+    // 왼쪽 위 모서리를 대각선으로 잘라낸 사각 비석 몸체(접힌 모서리 자리는 비워둔다)
     const steleShape = new THREE.Shape();
-    steleShape.moveTo(-0.85, 0);
-    steleShape.lineTo(-0.85, 2.45);
-    steleShape.bezierCurveTo(-0.85, 2.95, -0.55, 3.05, -0.25, 3.35);
-    steleShape.bezierCurveTo(0.05, 3.62, 0.3, 3.48, 0.16, 3.14);
-    steleShape.bezierCurveTo(0.04, 2.88, 0.36, 2.95, 0.55, 2.76);
-    steleShape.bezierCurveTo(0.75, 2.58, 0.85, 2.52, 0.85, 2.28);
-    steleShape.lineTo(0.85, 0);
-    steleShape.lineTo(-0.85, 0);
+    steleShape.moveTo(-hw, 0);
+    steleShape.lineTo(-hw, STELE_H - 0.5);
+    steleShape.lineTo(-hw + 0.55, STELE_H);
+    steleShape.lineTo(hw, STELE_H);
+    steleShape.lineTo(hw, 0);
+    steleShape.lineTo(-hw, 0);
 
     const steleGeo = new THREE.ExtrudeGeometry(steleShape, {
-      depth: 0.6,
+      depth: STELE_D,
       bevelEnabled: true,
-      bevelThickness: 0.035,
-      bevelSize: 0.03,
-      bevelSegments: 3,
-      curveSegments: 24
+      bevelThickness: 0.02,
+      bevelSize: 0.015,
+      bevelSegments: 2,
+      curveSegments: 1
     });
-    steleGeo.translate(0, 0, -0.3);
+    steleGeo.translate(0, 0, -STELE_D / 2);
     const stele = new THREE.Mesh(steleGeo, stoneMat);
     stele.position.y = 0.78;
     group.add(stele);
 
-    group.position.x = -1.15;
+    // 접혀서 들린 종이(대자보) 모서리: 잘려나간 자리에서 앞으로 말려 올라간 조각
+    const foldShape = new THREE.Shape();
+    foldShape.moveTo(-hw, STELE_H - 0.5);
+    foldShape.lineTo(-hw + 0.55, STELE_H);
+    foldShape.lineTo(-hw, STELE_H);
+    foldShape.lineTo(-hw, STELE_H - 0.5);
+    const foldGeo = new THREE.ExtrudeGeometry(foldShape, { depth: STELE_D, bevelEnabled: false });
+    foldGeo.translate(0, 0, -STELE_D / 2);
+    const fold = new THREE.Mesh(foldGeo, stoneMatBack);
+    const hingeStart = new THREE.Vector3(-hw, STELE_H - 0.5, 0);
+    const hingeEnd = new THREE.Vector3(-hw + 0.55, STELE_H, 0);
+    const hingeDir = hingeEnd.clone().sub(hingeStart).normalize();
+    const hingeMid = hingeStart.clone().add(hingeEnd).multiplyScalar(0.5);
+    const foldPivot = new THREE.Object3D();
+    foldPivot.position.copy(hingeMid);
+    foldPivot.quaternion.setFromAxisAngle(hingeDir, THREE.MathUtils.degToRad(150));
+    fold.position.copy(hingeMid.clone().negate());
+    foldPivot.add(fold);
+    foldPivot.position.y += 0.78;
+    group.add(foldPivot);
+
+    // 비문 글자: 캔버스에 직접 그려서 비석 앞면에 입힌다
+    function makeInscriptionTexture() {
+      const w = 512, h = 768;
+      const cnv = document.createElement("canvas");
+      cnv.width = w; cnv.height = h;
+      const ctx = cnv.getContext("2d");
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#2c2620";
+      ctx.textAlign = "center";
+      ctx.font = "700 44px 'Noto Serif KR', serif";
+      ctx.fillText("제주대학교", w / 2, 210);
+      ctx.fillText("4·3 정신계승기념비", w / 2, 268);
+      ctx.strokeStyle = "rgba(44,38,32,0.45)";
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(w * 0.32, 310); ctx.lineTo(w * 0.68, 310); ctx.stroke();
+      ctx.font = "italic 700 32px 'Noto Serif KR', serif";
+      ctx.fillText("기억에서 진실로,", w / 2, 380);
+      ctx.fillText("진실에서 평화로", w / 2, 422);
+      ctx.font = "400 24px 'Noto Serif KR', serif";
+      ctx.fillText("2026 중앙운영위원회 및", w / 2, 590);
+      ctx.fillText("뜻을 함께한 시민 일동", w / 2, 628);
+      const tex = new THREE.CanvasTexture(cnv);
+      tex.needsUpdate = true;
+      return tex;
+    }
+    const textPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(STELE_W - 0.25, STELE_H - 0.25),
+      new THREE.MeshBasicMaterial({
+        map: makeInscriptionTexture(),
+        transparent: true,
+        polygonOffset: true,
+        polygonOffsetFactor: -4,
+        polygonOffsetUnits: -4
+      })
+    );
+    textPlane.position.set(0.03, 0.78 + (STELE_H - 0.25) / 2 + 0.02, STELE_D / 2 + 0.03);
+    group.add(textPlane);
+
+    // 2단 현무암 기단(어두운 2단 받침대)
+    const base1 = new THREE.Mesh(new THREE.BoxGeometry(2.25, 0.4, 1.75), baseMat);
+    base1.position.set(0, 0.2, 0);
+    group.add(base1);
+    const base2 = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.36, 1.4), baseMat);
+    base2.position.set(0, 0.58, 0);
+    group.add(base2);
+
+    group.position.x = -1.2;
     group.position.y = -2.1;
     scene.add(group);
 
@@ -255,7 +315,7 @@
     const plaque = new THREE.Mesh(new THREE.BoxGeometry(1.25, 1.5, 0.16), plaqueMat);
     plaque.position.y = 1.05;
     plaqueGroup.add(plaque);
-    plaqueGroup.position.set(1.85, -2.1, 0.1);
+    plaqueGroup.position.set(1.95, -2.1, 0.1);
     scene.add(plaqueGroup);
 
     const controls = new THREE.OrbitControls(camera, renderer.domElement);
