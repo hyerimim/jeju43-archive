@@ -207,199 +207,28 @@
     fill.position.set(-4, 2, -3);
     scene.add(fill);
 
-    const stoneMat = new THREE.MeshStandardMaterial({ color: 0xe4dcc5, roughness: 0.85, metalness: 0.02 });
-    const stoneMatBack = new THREE.MeshStandardMaterial({ color: 0xe4dcc5, roughness: 0.9, metalness: 0.02 });
-    const baseMat = new THREE.MeshStandardMaterial({ color: 0x2c2b29, roughness: 0.95, metalness: 0.04 });
-    const plaqueMat = new THREE.MeshStandardMaterial({ color: 0x1c1a18, roughness: 0.4, metalness: 0.2 });
-    const plaqueBaseMat = new THREE.MeshStandardMaterial({ color: 0xb9b0a0, roughness: 0.9, metalness: 0.03 });
-
-    const group = new THREE.Group();
-
-    const STELE_W = 1.7, STELE_H = 2.65, STELE_D = 0.5;
-    const hw = STELE_W / 2;
-    // 왼쪽 위 모서리를 대각선으로 잘라낸 사각 비석 몸체(접힌 모서리 자리는 비워둔다)
-    const steleShape = new THREE.Shape();
-    steleShape.moveTo(-hw, 0);
-    steleShape.lineTo(-hw, STELE_H - 0.5);
-    steleShape.lineTo(-hw + 0.55, STELE_H);
-    steleShape.lineTo(hw, STELE_H);
-    steleShape.lineTo(hw, 0);
-    steleShape.lineTo(-hw, 0);
-
-    const steleGeo = new THREE.ExtrudeGeometry(steleShape, {
-      depth: STELE_D,
-      bevelEnabled: true,
-      bevelThickness: 0.02,
-      bevelSize: 0.015,
-      bevelSegments: 2,
-      curveSegments: 1
-    });
-    steleGeo.translate(0, 0, -STELE_D / 2);
-    const stele = new THREE.Mesh(steleGeo, stoneMat);
-    stele.position.y = 0.78;
-    group.add(stele);
-
-    // 접혀서 들린 종이(대자보) 모서리: 잘려나간 자리에서 앞으로 말려 올라간 조각
-    const foldShape = new THREE.Shape();
-    foldShape.moveTo(-hw, STELE_H - 0.5);
-    foldShape.lineTo(-hw + 0.55, STELE_H);
-    foldShape.lineTo(-hw, STELE_H);
-    foldShape.lineTo(-hw, STELE_H - 0.5);
-    const foldGeo = new THREE.ExtrudeGeometry(foldShape, { depth: STELE_D, bevelEnabled: false });
-    foldGeo.translate(0, 0, -STELE_D / 2);
-    const fold = new THREE.Mesh(foldGeo, stoneMatBack);
-    const hingeStart = new THREE.Vector3(-hw, STELE_H - 0.5, 0);
-    const hingeEnd = new THREE.Vector3(-hw + 0.55, STELE_H, 0);
-    const hingeDir = hingeEnd.clone().sub(hingeStart).normalize();
-    const hingeMid = hingeStart.clone().add(hingeEnd).multiplyScalar(0.5);
-    const foldPivot = new THREE.Object3D();
-    foldPivot.position.copy(hingeMid);
-    foldPivot.quaternion.setFromAxisAngle(hingeDir, THREE.MathUtils.degToRad(150));
-    fold.position.copy(hingeMid.clone().negate());
-    foldPivot.add(fold);
-    foldPivot.position.y += 0.78;
-    group.add(foldPivot);
-
-    // 비문 글자: 캔버스에 직접 그려서 비석 앞면에 입힌다
-    function makeInscriptionTexture() {
-      const w = 512, h = 768;
-      const cnv = document.createElement("canvas");
-      cnv.width = w; cnv.height = h;
-      const ctx = cnv.getContext("2d");
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "#2c2620";
-      ctx.textAlign = "center";
-      ctx.font = "700 44px 'Noto Serif KR', serif";
-      ctx.fillText("제주대학교", w / 2, 210);
-      ctx.fillText("4·3 정신계승기념비", w / 2, 268);
-      ctx.strokeStyle = "rgba(44,38,32,0.45)";
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(w * 0.32, 310); ctx.lineTo(w * 0.68, 310); ctx.stroke();
-      ctx.font = "italic 700 32px 'Noto Serif KR', serif";
-      ctx.fillText("기억에서 진실로,", w / 2, 380);
-      ctx.fillText("진실에서 평화로", w / 2, 422);
-      ctx.font = "400 24px 'Noto Serif KR', serif";
-      ctx.fillText("2026 중앙운영위원회 및", w / 2, 590);
-      ctx.fillText("뜻을 함께한 시민 일동", w / 2, 628);
-      const tex = new THREE.CanvasTexture(cnv);
-      tex.needsUpdate = true;
-      return tex;
+    // 실제 기념비·안내판 사진(배경을 지운 PNG)을 그대로 입혀서, 모양과 비문 내용이
+    // 실물과 똑같이 보이도록 한다. 옆/뒷면은 돌 색 박스로 채워 두께감만 준다.
+    const textureLoader = new THREE.TextureLoader();
+    function makePhotoMonument(url, naturalW, naturalH, displayH, depth, edgeColor) {
+      const displayW = displayH * (naturalW / naturalH);
+      const frontMat = new THREE.MeshBasicMaterial({ map: textureLoader.load(url), transparent: true });
+      const edgeMat = new THREE.MeshBasicMaterial({ color: edgeColor });
+      const geo = new THREE.BoxGeometry(displayW, displayH, depth);
+      // BoxGeometry 면 순서: [+x, -x, +y, -y, +z(앞면), -z(뒷면)]
+      const mesh = new THREE.Mesh(geo, [edgeMat, edgeMat, edgeMat, edgeMat, frontMat, edgeMat]);
+      const holder = new THREE.Group();
+      mesh.position.y = displayH / 2;
+      holder.add(mesh);
+      return holder;
     }
-    const textPlane = new THREE.Mesh(
-      new THREE.PlaneGeometry(STELE_W - 0.25, STELE_H - 0.25),
-      new THREE.MeshBasicMaterial({
-        map: makeInscriptionTexture(),
-        transparent: true,
-        polygonOffset: true,
-        polygonOffsetFactor: -4,
-        polygonOffsetUnits: -4
-      })
-    );
-    textPlane.position.set(0.03, 0.78 + (STELE_H - 0.25) / 2 + 0.02, STELE_D / 2 + 0.03);
-    group.add(textPlane);
 
-    // 2단 현무암 기단(어두운 2단 받침대)
-    const base1 = new THREE.Mesh(new THREE.BoxGeometry(2.25, 0.4, 1.75), baseMat);
-    base1.position.set(0, 0.2, 0);
-    group.add(base1);
-    const base2 = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.36, 1.4), baseMat);
-    base2.position.set(0, 0.58, 0);
-    group.add(base2);
+    const steleGroup = makePhotoMonument("assets/memorial-stele-cutout.png?v=2", 380, 470, 3.5, 0.12, 0xcdc4ab);
+    steleGroup.position.set(-1.35, -2.1, 0);
+    scene.add(steleGroup);
 
-    group.position.x = -1.2;
-    group.position.y = -2.1;
-    scene.add(group);
-
-    // 안내판: 기념비 옆에 별도로 세워지는 설명 비석
-    const plaqueGroup = new THREE.Group();
-    const plaqueBase = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.3, 1.0), plaqueBaseMat);
-    plaqueBase.position.y = 0.15;
-    plaqueGroup.add(plaqueBase);
-    const PLAQUE_W = 1.25, PLAQUE_H = 1.5, PLAQUE_D = 0.16;
-    const plaque = new THREE.Mesh(new THREE.BoxGeometry(PLAQUE_W, PLAQUE_H, PLAQUE_D), plaqueMat);
-    plaque.position.y = 1.05;
-    plaqueGroup.add(plaque);
-
-    // 안내판 글자 + QR코드 표시
-    function makePlaqueTexture() {
-      const w = 400, h = 480;
-      const cnv = document.createElement("canvas");
-      cnv.width = w; cnv.height = h;
-      const ctx = cnv.getContext("2d");
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "#efe9dc";
-      ctx.textAlign = "center";
-      ctx.font = "700 27px 'Noto Serif KR', serif";
-      ctx.fillText("제주대학교4·3", w / 2, 60);
-      ctx.fillText("정신계승기념비", w / 2, 95);
-      ctx.strokeStyle = "rgba(239,233,220,0.4)";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(w * 0.28, 115); ctx.lineTo(w * 0.72, 115); ctx.stroke();
-      ctx.font = "italic 700 20px 'Noto Serif KR', serif";
-      ctx.fillText("기억에서 진실로,", w / 2, 150);
-      ctx.fillText("진실에서 평화로", w / 2, 176);
-      ctx.font = "400 13px 'Noto Serif KR', serif";
-      ctx.textAlign = "left";
-      const bodyLines = [
-        "제주대학교 4·3 정신은 희생된 이들을",
-        "깊이 애도하고, 진상규명에 앞장섰던",
-        "선배 세대의 숭고한 용기에 뿌리를",
-        "두고 있습니다.",
-        "",
-        "1960년 시작된 진상규명의 외침을",
-        "이어받아, 선배들은 엄혹한 시대에",
-        "맞서 대자보와 위령제로 진실을",
-        "지켜냈고 마침내 침묵을",
-        "깨뜨렸습니다."
-      ];
-      let ly = 210;
-      bodyLines.forEach(function (line) {
-        ctx.fillText(line, w * 0.12, ly);
-        ly += 20;
-      });
-      // QR코드 표시(간단한 흑백 격자로 대체)
-      const qx = w * 0.62, qy = h - 108, qs = 88;
-      ctx.fillStyle = "#efe9dc";
-      ctx.fillRect(qx, qy, qs, qs);
-      ctx.fillStyle = "#1c1a18";
-      const cell = qs / 7;
-      const pattern = [
-        [1,1,1,0,1,1,1],
-        [1,0,1,0,0,0,1],
-        [1,0,1,0,1,0,1],
-        [0,0,0,0,1,0,0],
-        [1,0,1,0,1,0,1],
-        [1,0,0,0,0,0,1],
-        [1,1,1,0,1,1,1]
-      ];
-      for (let r = 0; r < 7; r++) {
-        for (let c = 0; c < 7; c++) {
-          if (pattern[r][c]) ctx.fillRect(qx + c * cell, qy + r * cell, cell, cell);
-        }
-      }
-      ctx.textAlign = "left";
-      ctx.font = "400 12px 'Noto Serif KR', serif";
-      ctx.fillStyle = "#efe9dc";
-      ctx.fillText("QR코드로", w * 0.12, h - 60);
-      ctx.fillText("더 보기", w * 0.12, h - 40);
-      const tex = new THREE.CanvasTexture(cnv);
-      tex.needsUpdate = true;
-      return tex;
-    }
-    const plaqueTextPlane = new THREE.Mesh(
-      new THREE.PlaneGeometry(PLAQUE_W - 0.08, PLAQUE_H - 0.08),
-      new THREE.MeshBasicMaterial({
-        map: makePlaqueTexture(),
-        transparent: true,
-        polygonOffset: true,
-        polygonOffsetFactor: -4,
-        polygonOffsetUnits: -4
-      })
-    );
-    plaqueTextPlane.position.set(0, 1.05, PLAQUE_D / 2 + 0.03);
-    plaqueGroup.add(plaqueTextPlane);
-
-    plaqueGroup.position.set(1.95, -2.1, 0.1);
+    const plaqueGroup = makePhotoMonument("assets/memorial-plaque-cutout.png", 770, 652, 1.15, 0.1, 0xb9b0a0);
+    plaqueGroup.position.set(1.55, -2.1, 0.15);
     scene.add(plaqueGroup);
 
     const controls = new THREE.OrbitControls(camera, renderer.domElement);
@@ -411,8 +240,8 @@
     controls.dampingFactor = 0.08;
     controls.minPolarAngle = Math.PI / 2 - 0.35;
     controls.maxPolarAngle = Math.PI / 2 + 0.2;
-    controls.target.set(0.3, 0, 0);
-    camera.position.set(2.1, 1.1, 9.4);
+    controls.target.set(0.2, -0.45, 0);
+    camera.position.set(1.5, 0.35, 7.6);
     camera.lookAt(controls.target);
 
     function resize() {
