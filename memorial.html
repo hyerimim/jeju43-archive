@@ -25,7 +25,7 @@
   .memorial-visual{
     position:relative;
     margin: 0 24px;
-    height: 215px;
+    height: 261px;
     border-radius: 14px;
     overflow:hidden;
     background:var(--placeholder);
@@ -90,7 +90,10 @@
     color: var(--ink-soft);
   }
   /* 영어는 같은 내용이라도 줄 수가 훨씬 많아져 카드 높이가 달라지므로, 글자 크기를 살짝 줄여 맞춘다 */
-  body.lang-en .quote-text{ font-size: 12px; line-height:1.42; }
+  body.lang-en .quote-text{ font-size: 11px; line-height:1.32; }
+  body.lang-en .quote-text p + p{ margin-top:7px; }
+  body.lang-ja .quote-text{ font-size: 12.5px; line-height:1.38; }
+  body.lang-ja .quote-text p + p{ margin-top:8px; }
 
   /* ---------- 가운데 블록: 타이틀과 푸터 사이 남는 공간에서 수직 중앙에 온다 ---------- */
   .mid-wrap{
@@ -312,9 +315,90 @@
     const plaqueBase = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.3, 1.0), plaqueBaseMat);
     plaqueBase.position.y = 0.15;
     plaqueGroup.add(plaqueBase);
-    const plaque = new THREE.Mesh(new THREE.BoxGeometry(1.25, 1.5, 0.16), plaqueMat);
+    const PLAQUE_W = 1.25, PLAQUE_H = 1.5, PLAQUE_D = 0.16;
+    const plaque = new THREE.Mesh(new THREE.BoxGeometry(PLAQUE_W, PLAQUE_H, PLAQUE_D), plaqueMat);
     plaque.position.y = 1.05;
     plaqueGroup.add(plaque);
+
+    // 안내판 글자 + QR코드 표시
+    function makePlaqueTexture() {
+      const w = 400, h = 480;
+      const cnv = document.createElement("canvas");
+      cnv.width = w; cnv.height = h;
+      const ctx = cnv.getContext("2d");
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#efe9dc";
+      ctx.textAlign = "center";
+      ctx.font = "700 27px 'Noto Serif KR', serif";
+      ctx.fillText("제주대학교4·3", w / 2, 60);
+      ctx.fillText("정신계승기념비", w / 2, 95);
+      ctx.strokeStyle = "rgba(239,233,220,0.4)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(w * 0.28, 115); ctx.lineTo(w * 0.72, 115); ctx.stroke();
+      ctx.font = "italic 700 20px 'Noto Serif KR', serif";
+      ctx.fillText("기억에서 진실로,", w / 2, 150);
+      ctx.fillText("진실에서 평화로", w / 2, 176);
+      ctx.font = "400 13px 'Noto Serif KR', serif";
+      ctx.textAlign = "left";
+      const bodyLines = [
+        "제주대학교 4·3 정신은 희생된 이들을",
+        "깊이 애도하고, 진상규명에 앞장섰던",
+        "선배 세대의 숭고한 용기에 뿌리를",
+        "두고 있습니다.",
+        "",
+        "1960년 시작된 진상규명의 외침을",
+        "이어받아, 선배들은 엄혹한 시대에",
+        "맞서 대자보와 위령제로 진실을",
+        "지켜냈고 마침내 침묵을",
+        "깨뜨렸습니다."
+      ];
+      let ly = 210;
+      bodyLines.forEach(function (line) {
+        ctx.fillText(line, w * 0.12, ly);
+        ly += 20;
+      });
+      // QR코드 표시(간단한 흑백 격자로 대체)
+      const qx = w * 0.62, qy = h - 108, qs = 88;
+      ctx.fillStyle = "#efe9dc";
+      ctx.fillRect(qx, qy, qs, qs);
+      ctx.fillStyle = "#1c1a18";
+      const cell = qs / 7;
+      const pattern = [
+        [1,1,1,0,1,1,1],
+        [1,0,1,0,0,0,1],
+        [1,0,1,0,1,0,1],
+        [0,0,0,0,1,0,0],
+        [1,0,1,0,1,0,1],
+        [1,0,0,0,0,0,1],
+        [1,1,1,0,1,1,1]
+      ];
+      for (let r = 0; r < 7; r++) {
+        for (let c = 0; c < 7; c++) {
+          if (pattern[r][c]) ctx.fillRect(qx + c * cell, qy + r * cell, cell, cell);
+        }
+      }
+      ctx.textAlign = "left";
+      ctx.font = "400 12px 'Noto Serif KR', serif";
+      ctx.fillStyle = "#efe9dc";
+      ctx.fillText("QR코드로", w * 0.12, h - 60);
+      ctx.fillText("더 보기", w * 0.12, h - 40);
+      const tex = new THREE.CanvasTexture(cnv);
+      tex.needsUpdate = true;
+      return tex;
+    }
+    const plaqueTextPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(PLAQUE_W - 0.08, PLAQUE_H - 0.08),
+      new THREE.MeshBasicMaterial({
+        map: makePlaqueTexture(),
+        transparent: true,
+        polygonOffset: true,
+        polygonOffsetFactor: -4,
+        polygonOffsetUnits: -4
+      })
+    );
+    plaqueTextPlane.position.set(0, 1.05, PLAQUE_D / 2 + 0.03);
+    plaqueGroup.add(plaqueTextPlane);
+
     plaqueGroup.position.set(1.95, -2.1, 0.1);
     scene.add(plaqueGroup);
 
