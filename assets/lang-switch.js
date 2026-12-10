@@ -88,7 +88,7 @@
     const dropdown = document.getElementById("langDropdown");
     if (!btn || !dropdown) return;
 
-    let current = localStorage.getItem("site-lang") || "ko";
+    let current = "ko";
 
     function renderOptions() {
       dropdown.innerHTML = "";
@@ -104,7 +104,6 @@
         opt.appendChild(dot);
         opt.addEventListener("click", function () {
           current = l.code;
-          localStorage.setItem("site-lang", current);
           renderOptions();
           closeDropdown();
           applyCommon(current);
