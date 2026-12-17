@@ -9,9 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=8">
-<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <style>
   .page-title{
     margin: 6px 24px 0;
@@ -30,29 +27,12 @@
     overflow:hidden;
     background:var(--placeholder);
   }
-  .memorial-visual model-viewer{
+  .memorial-visual img{
     position:absolute; inset:0;
     width:100%; height:100%;
-    opacity:0;
-    pointer-events:none;
-    transition: opacity .3s ease;
-    --poster-color: transparent;
-  }
-  .memorial-visual model-viewer.ready{
-    opacity:1;
-    pointer-events:auto;
-  }
-  .memorial-visual canvas{
-    position:absolute; inset:0;
-    width:100% !important;
-    height:100% !important;
+    object-fit:cover;
     display:block;
-    opacity:0;
-    cursor:grab;
-    transition: opacity .4s ease;
   }
-  .memorial-visual canvas.ready{ opacity:1; }
-  .memorial-visual canvas:active{ cursor:grabbing; }
   .visual-caption{
     margin: 10px 24px 0;
     text-align:center;
@@ -142,24 +122,11 @@
   <h1 class="page-title" id="pageTitle">기억을 세우다</h1>
 
   <div class="mid-wrap">
-  <!-- 기념비: 실제 3D 모델(assets/memorial.glb)이 생기면 자동으로 그걸 불러와 보여주고,
-       아직은 없으니 대신 예시 기념비 모양(직접 그린 3D 도형)을 돌려볼 수 있게 보여준다. -->
+  <!-- 기념비 완성 사진. assets/memorial-photo.jpg 자리에 실제 완성 사진 파일을 넣으면 된다. -->
   <div class="memorial-visual" id="memorialVisual">
-    <model-viewer
-      id="memorialModel"
-      src="assets/memorial.glb"
-      alt="제주대학교 4·3 기념비 3D 모델"
-      camera-controls
-      auto-rotate
-      auto-rotate-delay="0"
-      rotation-per-second="16deg"
-      interaction-prompt="none"
-      disable-zoom
-      shadow-intensity="1">
-    </model-viewer>
-    <canvas id="stoneCanvas"></canvas>
+    <img src="assets/memorial-photo.jpg" alt="제주대학교 4·3 기념비">
   </div>
-  <p class="visual-caption" id="visualCaption">예시 기념비 3D예요 — 손가락으로 밀어 돌려보세요</p>
+  <p class="visual-caption" id="visualCaption">제주대학교 4·3 기념비</p>
 
   <!-- 비문 -->
   <div class="quote-block">
@@ -185,282 +152,13 @@
 <script src="assets/fit-screen.js"></script>
 <script src="assets/lang-switch.js?v=4"></script>
 <script>
-  const modelEl = document.getElementById("memorialModel");
-  const canvasEl = document.getElementById("stoneCanvas");
   const caption = document.getElementById("visualCaption");
-
-  // 예시 기념비(직접 그린 3D 도형): 실제 스캔 모델이 없는 동안 보여줄 대체 3D. 항상 드래그로 회전 가능.
-  function initStoneMonument() {
-    const container = document.getElementById("memorialVisual");
-    const renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-
-    const ambient = new THREE.AmbientLight(0xfaf3e4, 0.85);
-    scene.add(ambient);
-    const key = new THREE.DirectionalLight(0xfff2dc, 1.15);
-    key.position.set(3, 6, 4);
-    scene.add(key);
-    const fill = new THREE.DirectionalLight(0x8fa070, 0.35);
-    fill.position.set(-4, 2, -3);
-    scene.add(fill);
-
-    const stoneMat = new THREE.MeshStandardMaterial({ color: 0xe4dcc5, roughness: 0.85, metalness: 0.02 });
-    const stoneMatBack = new THREE.MeshStandardMaterial({ color: 0xe4dcc5, roughness: 0.9, metalness: 0.02 });
-    const baseMat = new THREE.MeshStandardMaterial({ color: 0x2c2b29, roughness: 0.95, metalness: 0.04 });
-    const plaqueMat = new THREE.MeshStandardMaterial({ color: 0x1c1a18, roughness: 0.4, metalness: 0.2 });
-    const plaqueBaseMat = new THREE.MeshStandardMaterial({ color: 0xb9b0a0, roughness: 0.9, metalness: 0.03 });
-
-    const group = new THREE.Group();
-
-    const STELE_W = 1.7, STELE_H = 2.65, STELE_D = 0.5;
-    const hw = STELE_W / 2;
-    // 왼쪽 위 모서리를 대각선으로 잘라낸 사각 비석 몸체(접힌 모서리 자리는 비워둔다)
-    const steleShape = new THREE.Shape();
-    steleShape.moveTo(-hw, 0);
-    steleShape.lineTo(-hw, STELE_H - 0.5);
-    steleShape.lineTo(-hw + 0.55, STELE_H);
-    steleShape.lineTo(hw, STELE_H);
-    steleShape.lineTo(hw, 0);
-    steleShape.lineTo(-hw, 0);
-
-    const steleGeo = new THREE.ExtrudeGeometry(steleShape, {
-      depth: STELE_D,
-      bevelEnabled: true,
-      bevelThickness: 0.02,
-      bevelSize: 0.015,
-      bevelSegments: 2,
-      curveSegments: 1
-    });
-    steleGeo.translate(0, 0, -STELE_D / 2);
-    const stele = new THREE.Mesh(steleGeo, stoneMat);
-    stele.position.y = 0.78;
-    group.add(stele);
-
-    // 접혀서 들린 종이(대자보) 모서리: 잘려나간 자리에서 앞으로 말려 올라간 조각
-    const foldShape = new THREE.Shape();
-    foldShape.moveTo(-hw, STELE_H - 0.5);
-    foldShape.lineTo(-hw + 0.55, STELE_H);
-    foldShape.lineTo(-hw, STELE_H);
-    foldShape.lineTo(-hw, STELE_H - 0.5);
-    const foldGeo = new THREE.ExtrudeGeometry(foldShape, { depth: STELE_D, bevelEnabled: false });
-    foldGeo.translate(0, 0, -STELE_D / 2);
-    const fold = new THREE.Mesh(foldGeo, stoneMatBack);
-    const hingeStart = new THREE.Vector3(-hw, STELE_H - 0.5, 0);
-    const hingeEnd = new THREE.Vector3(-hw + 0.55, STELE_H, 0);
-    const hingeDir = hingeEnd.clone().sub(hingeStart).normalize();
-    const hingeMid = hingeStart.clone().add(hingeEnd).multiplyScalar(0.5);
-    const foldPivot = new THREE.Object3D();
-    foldPivot.position.copy(hingeMid);
-    foldPivot.quaternion.setFromAxisAngle(hingeDir, THREE.MathUtils.degToRad(150));
-    fold.position.copy(hingeMid.clone().negate());
-    foldPivot.add(fold);
-    foldPivot.position.y += 0.78;
-    group.add(foldPivot);
-
-    // 비문 글자: 캔버스에 직접 그려서 비석 앞면에 입힌다
-    function makeInscriptionTexture() {
-      const w = 512, h = 768;
-      const cnv = document.createElement("canvas");
-      cnv.width = w; cnv.height = h;
-      const ctx = cnv.getContext("2d");
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "#2c2620";
-      ctx.textAlign = "center";
-      ctx.font = "700 44px 'Noto Serif KR', serif";
-      ctx.fillText("제주대학교", w / 2, 210);
-      ctx.fillText("4·3 정신계승기념비", w / 2, 268);
-      ctx.strokeStyle = "rgba(44,38,32,0.45)";
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(w * 0.32, 310); ctx.lineTo(w * 0.68, 310); ctx.stroke();
-      ctx.font = "italic 700 32px 'Noto Serif KR', serif";
-      ctx.fillText("기억에서 진실로,", w / 2, 380);
-      ctx.fillText("진실에서 평화로", w / 2, 422);
-      ctx.font = "400 24px 'Noto Serif KR', serif";
-      ctx.fillText("2026 중앙운영위원회 및", w / 2, 590);
-      ctx.fillText("뜻을 함께한 시민 일동", w / 2, 628);
-      const tex = new THREE.CanvasTexture(cnv);
-      tex.needsUpdate = true;
-      return tex;
-    }
-    const textPlane = new THREE.Mesh(
-      new THREE.PlaneGeometry(STELE_W - 0.25, STELE_H - 0.25),
-      new THREE.MeshBasicMaterial({
-        map: makeInscriptionTexture(),
-        transparent: true,
-        polygonOffset: true,
-        polygonOffsetFactor: -4,
-        polygonOffsetUnits: -4
-      })
-    );
-    textPlane.position.set(0.03, 0.78 + (STELE_H - 0.25) / 2 + 0.02, STELE_D / 2 + 0.03);
-    group.add(textPlane);
-
-    // 2단 현무암 기단(어두운 2단 받침대)
-    const base1 = new THREE.Mesh(new THREE.BoxGeometry(2.25, 0.4, 1.75), baseMat);
-    base1.position.set(0, 0.2, 0);
-    group.add(base1);
-    const base2 = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.36, 1.4), baseMat);
-    base2.position.set(0, 0.58, 0);
-    group.add(base2);
-
-    group.position.x = -1.2;
-    group.position.y = -2.1;
-    scene.add(group);
-
-    // 안내판: 기념비 옆에 별도로 세워지는, 세로보다 가로가 넓은 설명 비석
-    const plaqueGroup = new THREE.Group();
-    const plaqueBase = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.3, 0.75), plaqueBaseMat);
-    plaqueBase.position.y = 0.15;
-    plaqueGroup.add(plaqueBase);
-    const PLAQUE_W = 1.95, PLAQUE_H = 1.08, PLAQUE_D = 0.14;
-    const plaque = new THREE.Mesh(new THREE.BoxGeometry(PLAQUE_W, PLAQUE_H, PLAQUE_D), plaqueMat);
-    plaque.position.y = 0.3 + PLAQUE_H / 2;
-    plaqueGroup.add(plaque);
-
-    // 안내판 글자 + QR코드 표시(실제 안내판처럼 가로로 넓게: 왼쪽 본문, 오른쪽 QR)
-    function makePlaqueTexture() {
-      const w = 640, h = 356;
-      const cnv = document.createElement("canvas");
-      cnv.width = w; cnv.height = h;
-      const ctx = cnv.getContext("2d");
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "#efe9dc";
-      ctx.textAlign = "center";
-      ctx.font = "700 29px 'Noto Serif KR', serif";
-      ctx.fillText("제주대학교 4·3정신계승기념비", w / 2, 42);
-      ctx.font = "italic 700 17px 'Noto Serif KR', serif";
-      ctx.fillText("기억에서 진실로, 진실에서 평화로", w / 2, 70);
-      ctx.strokeStyle = "rgba(239,233,220,0.4)";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(w * 0.04, 86); ctx.lineTo(w * 0.96, 86); ctx.stroke();
-
-      ctx.font = "400 13px 'Noto Serif KR', serif";
-      ctx.textAlign = "left";
-      const bodyLines = [
-        "제주대학교 4·3 정신은 희생된 이들을 깊이 애도하고,",
-        "진상규명에 앞장섰던 선배 세대의 숭고한 용기에",
-        "뿌리를 두고 있습니다.",
-        "",
-        "1960년 시작된 진상규명의 외침을 이어받아, 선배들은",
-        "엄혹한 시대에 맞서 대자보와 위령제로 진실을 지켜냈고",
-        "마침내 침묵을 깨뜨렸습니다.",
-        "",
-        "2026 중앙운영위원회 및 뜻을 함께한 시민 일동"
-      ];
-      let ly = 115;
-      bodyLines.forEach(function (line) {
-        ctx.fillText(line, w * 0.035, ly);
-        ly += 21;
-      });
-
-      // QR코드 표시(간단한 흑백 격자로 대체) - 오른쪽 블록
-      const qs = 112, qx = w - qs - 34, qy = 96;
-      ctx.fillStyle = "#efe9dc";
-      ctx.fillRect(qx, qy, qs, qs);
-      ctx.fillStyle = "#1c1a18";
-      const cell = qs / 7;
-      const pattern = [
-        [1,1,1,0,1,1,1],
-        [1,0,1,0,0,0,1],
-        [1,0,1,0,1,0,1],
-        [0,0,0,0,1,0,0],
-        [1,0,1,0,1,0,1],
-        [1,0,0,0,0,0,1],
-        [1,1,1,0,1,1,1]
-      ];
-      for (let r = 0; r < 7; r++) {
-        for (let c = 0; c < 7; c++) {
-          if (pattern[r][c]) ctx.fillRect(qx + c * cell, qy + r * cell, cell, cell);
-        }
-      }
-      ctx.textAlign = "center";
-      ctx.font = "400 12.5px 'Noto Serif KR', serif";
-      ctx.fillStyle = "#efe9dc";
-      ctx.fillText("후원자 명단,", qx + qs / 2, qy + qs + 26);
-      ctx.fillText("4개 국어 비문 등", qx + qs / 2, qy + qs + 46);
-      ctx.fillText("QR로 확인해보세요.", qx + qs / 2, qy + qs + 66);
-      const tex = new THREE.CanvasTexture(cnv);
-      tex.needsUpdate = true;
-      return tex;
-    }
-    const plaqueTextPlane = new THREE.Mesh(
-      new THREE.PlaneGeometry(PLAQUE_W - 0.08, PLAQUE_H - 0.06),
-      new THREE.MeshBasicMaterial({
-        map: makePlaqueTexture(),
-        transparent: true,
-        polygonOffset: true,
-        polygonOffsetFactor: -4,
-        polygonOffsetUnits: -4
-      })
-    );
-    plaqueTextPlane.position.set(0, 0.3 + PLAQUE_H / 2, PLAQUE_D / 2 + 0.03);
-    plaqueGroup.add(plaqueTextPlane);
-
-    plaqueGroup.position.set(1.6, -2.1, 0.1);
-    scene.add(plaqueGroup);
-
-    const controls = new THREE.OrbitControls(camera, renderer.domElement);
-    controls.enableZoom = false;
-    controls.enablePan = false;
-    controls.autoRotate = true;
-    controls.autoRotateSpeed = 1.6;
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.08;
-    controls.minPolarAngle = Math.PI / 2 - 0.35;
-    controls.maxPolarAngle = Math.PI / 2 + 0.2;
-    controls.target.set(0.3, 0, 0);
-    camera.position.set(2.1, 1.1, 9.4);
-    camera.lookAt(controls.target);
-
-    function resize() {
-      const w = container.clientWidth;
-      const h = container.clientHeight;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-    }
-    resize();
-    window.addEventListener("resize", resize);
-
-    function animate() {
-      requestAnimationFrame(animate);
-      controls.update();
-      renderer.render(scene, camera);
-    }
-    animate();
-
-    canvasEl.classList.add("ready");
-  }
-
-  if (window.THREE && window.THREE.OrbitControls) {
-    initStoneMonument();
-  }
-
-  let modelReady = false;
-
-  // 실제 3D 모델(assets/memorial.glb)을 성공적으로 불러오면 예시 도형 대신 진짜 모델을 보여준다.
-  modelEl.addEventListener("load", function () {
-    modelEl.classList.add("ready");
-    canvasEl.classList.remove("ready");
-    modelReady = true;
-    caption.textContent = (I18N[currentLang] || I18N.ko).captionReady;
-    if (window.__fitScreen) window.__fitScreen();
-  });
-
-  // 아직 실제 모델 파일이 없거나 불러오지 못하면 예시 도형을 그대로 보여준다.
-  modelEl.addEventListener("error", function () {
-    modelEl.classList.remove("ready");
-  });
 
   // ---------- 다국어 번역 (기계번역 초안 — 공개 전 원어민 검수 권장) ----------
   const I18N = {
     ko: {
       pageTitle: "기억을 세우다",
-      captionPlaceholder: "예시 기념비 3D예요 — 손가락으로 밀어 돌려보세요",
-      captionReady: "손가락으로 밀어 기념비를 돌려보세요",
+      caption: "제주대학교 4·3 기념비",
       quoteMotto: "기억에서 진실로, 진실에서 평화로",
       quoteText: "제주대학교 4·3 정신은 희생된 이들을 깊이 애도하고, 진상규명에 앞장섰던 선배 세대의 숭고한 용기에 뿌리를 두고 있습니다.\n\n1960년 시작된 진상규명의 외침을 이어받아, 제주대학교 선배들은 엄혹한 시대에 맞서 대자보와 위령제로, 도민들과 함께 거리에서 진실의 불꽃을 지켜냈고 마침내 침묵을 깨뜨렸습니다.\n\n우리는 불의에 맞섰던 선배들의 뜻을 계승하여 진실·정의·평화·인권의 가치를 미래세대에 전하고, 희생자들을 영원히 기억하며 추모하겠습니다.",
       quoteAttr: "비문",
@@ -468,8 +166,7 @@
     },
     en: {
       pageTitle: "Raising a Memorial",
-      captionPlaceholder: "This is a sample 3D memorial — drag to rotate",
-      captionReady: "Drag to rotate the memorial",
+      caption: "Jeju National University 4·3 Memorial",
       quoteMotto: "From Memory to Truth, From Truth to Peace",
       quoteText: "The spirit of Jeju National University's April 3rd is rooted in deep mourning for those who were sacrificed, and in the noble courage of the generation of students who led the call for truth.\n\nCarrying forward the cry for truth that began in 1960, our predecessors at Jeju National University stood against a harsh era, protecting the flame of truth together with the island's residents in the streets through posters and memorial services, and at last broke the silence.\n\nWe carry on the will of those who stood against injustice, passing the values of truth, justice, peace, and human rights to future generations, and forever remembering and honoring the victims.",
       quoteAttr: "Inscription",
@@ -477,8 +174,7 @@
     },
     zh: {
       pageTitle: "树立记忆",
-      captionPlaceholder: "这是示例纪念碑3D模型 — 用手指滑动即可旋转",
-      captionReady: "用手指滑动旋转纪念碑",
+      caption: "济州大学校4·3纪念碑",
       quoteMotto: "从记忆到真相，从真相到和平",
       quoteText: "济州大学校的4·3精神，根植于对牺牲者的深切哀悼，以及率先投身真相调查的前辈一代的崇高勇气。\n\n承接1960年开启的真相调查呼声，济州大学校的前辈们在严酷的年代里，以大字报与追悼会，与岛民们一同在街头守护真相的火焰，终于打破了沉默。\n\n我们将继承前辈们抗击不义的遗志，把真实、正义、和平与人权的价值传递给未来世代，并将永远铭记与悼念牺牲者。",
       quoteAttr: "碑文",
@@ -486,8 +182,7 @@
     },
     ja: {
       pageTitle: "記憶を刻む",
-      captionPlaceholder: "記念碑の3D例です — 指で回してみてください",
-      captionReady: "指で押して記念碑を回してみてください",
+      caption: "済州大学校4·3記念碑",
       quoteMotto: "記憶から真実へ、真実から平和へ",
       quoteText: "済州大学校の4·3精神は、犠牲になった人々を深く哀悼し、真相究明の先頭に立った先輩世代の崇高な勇気に根ざしています。\n\n1960年に始まった真相究明の叫びを受け継ぎ、済州大学校の先輩たちは厳しい時代に立ち向かい、ビラと慰霊祭で、島民たちとともに街頭で真実の炎を守り抜き、ついに沈黙を破りました。\n\n私たちは不義に立ち向かった先輩たちの志を受け継ぎ、真実・正義・平和・人権の価値を未来世代へ伝え、犠牲者たちを永遠に記憶し、追悼していきます。",
       quoteAttr: "碑文",
@@ -509,7 +204,7 @@
     currentLang = lang;
     const t = I18N[lang] || I18N.ko;
     document.getElementById("pageTitle").textContent = t.pageTitle;
-    caption.textContent = modelReady ? t.captionReady : t.captionPlaceholder;
+    caption.textContent = t.caption;
     document.getElementById("quoteMotto").textContent = t.quoteMotto;
     document.getElementById("quoteText").innerHTML = formatParagraphs(t.quoteText);
     document.getElementById("quoteAttr").textContent = t.quoteAttr;
