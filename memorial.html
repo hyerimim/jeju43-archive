@@ -22,7 +22,7 @@
   .memorial-visual{
     position:relative;
     margin: 0 24px;
-    height: 230px;
+    height: 258px;
     border-radius: 14px;
     overflow:hidden;
     background:var(--placeholder);
@@ -30,17 +30,8 @@
   .memorial-visual img{
     position:absolute; inset:0;
     width:100%; height:100%;
-    object-fit:cover;
+    object-fit:contain;
     display:block;
-  }
-  .visual-caption{
-    margin: 10px 24px 0;
-    text-align:center;
-    font-size: 12.5px;
-    color: var(--ink-soft);
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
   }
 
   /* ---------- 비문 인용구 ---------- */
@@ -126,7 +117,6 @@
   <div class="memorial-visual" id="memorialVisual">
     <img src="assets/memorial-photo.jpg" alt="제주대학교 4·3 기념비">
   </div>
-  <p class="visual-caption" id="visualCaption">제주대학교 4·3 기념비</p>
 
   <!-- 비문 -->
   <div class="quote-block">
@@ -152,13 +142,10 @@
 <script src="assets/fit-screen.js"></script>
 <script src="assets/lang-switch.js?v=4"></script>
 <script>
-  const caption = document.getElementById("visualCaption");
-
   // ---------- 다국어 번역 (기계번역 초안 — 공개 전 원어민 검수 권장) ----------
   const I18N = {
     ko: {
       pageTitle: "기억을 세우다",
-      caption: "제주대학교 4·3 기념비",
       quoteMotto: "기억에서 진실로, 진실에서 평화로",
       quoteText: "제주대학교 4·3 정신은 희생된 이들을 깊이 애도하고, 진상규명에 앞장섰던 선배 세대의 숭고한 용기에 뿌리를 두고 있습니다.\n\n1960년 시작된 진상규명의 외침을 이어받아, 제주대학교 선배들은 엄혹한 시대에 맞서 대자보와 위령제로, 도민들과 함께 거리에서 진실의 불꽃을 지켜냈고 마침내 침묵을 깨뜨렸습니다.\n\n우리는 불의에 맞섰던 선배들의 뜻을 계승하여 진실·정의·평화·인권의 가치를 미래세대에 전하고, 희생자들을 영원히 기억하며 추모하겠습니다.",
       quoteAttr: "비문",
@@ -166,7 +153,6 @@
     },
     en: {
       pageTitle: "Raising a Memorial",
-      caption: "Jeju National University 4·3 Memorial",
       quoteMotto: "From Memory to Truth, From Truth to Peace",
       quoteText: "The spirit of Jeju National University's April 3rd is rooted in deep mourning for those who were sacrificed, and in the noble courage of the generation of students who led the call for truth.\n\nCarrying forward the cry for truth that began in 1960, our predecessors at Jeju National University stood against a harsh era, protecting the flame of truth together with the island's residents in the streets through posters and memorial services, and at last broke the silence.\n\nWe carry on the will of those who stood against injustice, passing the values of truth, justice, peace, and human rights to future generations, and forever remembering and honoring the victims.",
       quoteAttr: "Inscription",
@@ -174,7 +160,6 @@
     },
     zh: {
       pageTitle: "树立记忆",
-      caption: "济州大学校4·3纪念碑",
       quoteMotto: "从记忆到真相，从真相到和平",
       quoteText: "济州大学校的4·3精神，根植于对牺牲者的深切哀悼，以及率先投身真相调查的前辈一代的崇高勇气。\n\n承接1960年开启的真相调查呼声，济州大学校的前辈们在严酷的年代里，以大字报与追悼会，与岛民们一同在街头守护真相的火焰，终于打破了沉默。\n\n我们将继承前辈们抗击不义的遗志，把真实、正义、和平与人权的价值传递给未来世代，并将永远铭记与悼念牺牲者。",
       quoteAttr: "碑文",
@@ -182,7 +167,6 @@
     },
     ja: {
       pageTitle: "記憶を刻む",
-      caption: "済州大学校4·3記念碑",
       quoteMotto: "記憶から真実へ、真実から平和へ",
       quoteText: "済州大学校の4·3精神は、犠牲になった人々を深く哀悼し、真相究明の先頭に立った先輩世代の崇高な勇気に根ざしています。\n\n1960年に始まった真相究明の叫びを受け継ぎ、済州大学校の先輩たちは厳しい時代に立ち向かい、ビラと慰霊祭で、島民たちとともに街頭で真実の炎を守り抜き、ついに沈黙を破りました。\n\n私たちは不義に立ち向かった先輩たちの志を受け継ぎ、真実・正義・平和・人権の価値を未来世代へ伝え、犠牲者たちを永遠に記憶し、追悼していきます。",
       quoteAttr: "碑文",
@@ -204,7 +188,6 @@
     currentLang = lang;
     const t = I18N[lang] || I18N.ko;
     document.getElementById("pageTitle").textContent = t.pageTitle;
-    caption.textContent = t.caption;
     document.getElementById("quoteMotto").textContent = t.quoteMotto;
     document.getElementById("quoteText").innerHTML = formatParagraphs(t.quoteText);
     document.getElementById("quoteAttr").textContent = t.quoteAttr;
